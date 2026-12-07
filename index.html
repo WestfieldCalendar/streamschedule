@@ -1,230 +1,399 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Upcoming Owls Livestreams</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #2e376c; /* fallback color if no background image is set */
-      overflow: hidden;
-      font-family: 'Montserrat', sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Owls Livestreams</title>
 
-    #wrapper {
-      width: 1920px;
-      height: 1080px;
-      transform-origin: top left;
-      position: absolute;
-      top: 0;
-      left: 0;
-      background-image: url('bkd.jpg');
-      background-size: cover;
-      background-position: center;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    /* ---- Info panel ---- */
-    #panel {
-      position: absolute;
-      top: 55%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 900px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .game-card {
-      background: rgba(10, 14, 40, 0.55);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 16px;
-      padding: 28px 40px;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-    }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  background: #202951;
+}
 
-    /* Next game gets emphasis */
-    .game-card.next {
-      padding: 36px 44px;
-      border: 2px solid rgba(255,255,255,0.35);
-      background: rgba(10, 14, 40, 0.7);
-    }
+#wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #46558c 0%, transparent 65%),
+    linear-gradient(125deg, #202951 0%, #2e376c 50%, #192343 100%);
+}
 
-    .game-tag {
-      display: inline-block;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #4da6ff;
-      margin-bottom: 10px;
-    }
+/* Subtle background accents */
 
-    .game-card.next .game-tag {
-      color: #ffd24d;
-    }
+#wrapper::before {
+  content: "";
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.045);
+  top: -500px;
+  left: -150px;
+}
 
-    .game-title {
-      font-size: 34px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0 0 10px 0;
-    }
+#wrapper::after {
+  content: "";
+  position: absolute;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.035);
+  bottom: -850px;
+  right: -200px;
+}
 
-    .game-card.next .game-title {
-      font-size: 46px;
-    }
+/* Header */
 
-    .game-datetime {
-      font-size: 24px;
-      font-weight: 400;
-      color: #e6e9f5;
-    }
+#header {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+}
 
-    .game-card.next .game-datetime {
-      font-size: 28px;
-      font-weight: 600;
-    }
+#header h1 {
+  margin: 0;
+  color: white;
+  font-size: clamp(32px, 2.8vw, 54px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
 
-    #no-games {
-      color: #fff;
-      font-size: 32px;
-      text-align: center;
-      font-weight: 600;
-      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
-    }
-  </style>
+#header .accent {
+  width: 100px;
+  height: 5px;
+  margin: 15px auto 0;
+  background: #ffd24d;
+  border-radius: 5px;
+}
+
+/* Game panel */
+
+#panel {
+  position: absolute;
+  top: 145px;
+  bottom: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 88%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  z-index: 2;
+}
+
+.game-card {
+  background: rgba(10, 14, 40, 0.55);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 17px 30px;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+/* Next game emphasis */
+
+.game-card.next {
+  padding: 22px 34px;
+  border: 2px solid rgba(255,255,255,0.35);
+  background: rgba(10, 14, 40, 0.72);
+}
+
+.game-tag {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #4da6ff;
+  margin-bottom: 5px;
+}
+
+.game-card.next .game-tag {
+  color: #ffd24d;
+}
+
+.game-title {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 5px 0;
+}
+
+.game-card.next .game-title {
+  font-size: 38px;
+}
+
+.game-datetime {
+  font-size: 19px;
+  font-weight: 400;
+  color: #e6e9f5;
+}
+
+.game-card.next .game-datetime {
+  font-size: 23px;
+  font-weight: 600;
+}
+
+#no-games {
+  color: #fff;
+  font-size: 30px;
+  text-align: center;
+  font-weight: 600;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Footer */
+
+#footer {
+  position: absolute;
+  bottom: 20px;
+  right: 40px;
+  color: rgba(255,255,255,0.9);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+/* Smaller display adjustments */
+
+@media (max-height: 750px) {
+  #header {
+    top: 20px;
+  }
+
+  #header h1 {
+    font-size: 36px;
+  }
+
+  #panel {
+    top: 110px;
+    bottom: 55px;
+    gap: 10px;
+  }
+
+  .game-card {
+    padding: 12px 24px;
+  }
+
+  .game-card.next {
+    padding: 16px 28px;
+  }
+
+  .game-title {
+    font-size: 23px;
+  }
+
+  .game-card.next .game-title {
+    font-size: 32px;
+  }
+
+  .game-datetime {
+    font-size: 17px;
+  }
+
+  .game-card.next .game-datetime {
+    font-size: 20px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div id="wrapper">
-    <div id="panel">
-      <div id="games-container"></div>
-    </div>
+
+<div id="wrapper">
+
+  <div id="header">
+    <h1>Catch an Owl Sports Livestream!</h1>
+    <div class="accent"></div>
   </div>
 
-  <script>
-    // ---- CONFIG ----
-    const CSV_URL = 'schedule.csv';
-    const SCHEDULE_REFRESH_MS = 5 * 60 * 1000; // re-fetch CSV every 5 minutes
-    const NUM_GAMES_TO_SHOW = 3;
+  <div id="panel">
+    <div id="games-container"></div>
+  </div>
 
-    const container = document.getElementById('games-container');
+  <div id="footer">
+    westfieldstateowls.com
+  </div>
 
-    function scaleWrapper() {
-      const scaleX = window.innerWidth / 1920;
-      const scaleY = window.innerHeight / 1080;
-      const scale = Math.min(scaleX, scaleY);
-      document.getElementById('wrapper').style.transform = `scale(${scale})`;
-    }
-    window.addEventListener('resize', scaleWrapper);
-    scaleWrapper();
+</div>
 
-    // ---- CSV parsing (handles quoted fields and empty fields correctly) ----
-    function splitCSVLine(line) {
-      const result = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const char = line[i];
-        if (char === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (char === ',' && !inQuotes) {
-          result.push(cur.trim());
-          cur = '';
-        } else {
-          cur += char;
-        }
+<script>
+
+// ---- CONFIG ----
+
+const CSV_URL = 'schedule.csv';
+const SCHEDULE_REFRESH_MS = 5 * 60 * 1000;
+const NUM_GAMES_TO_SHOW = 3;
+
+const container = document.getElementById('games-container');
+
+// ---- CSV parsing ----
+
+function splitCSVLine(line) {
+  const result = [];
+  let cur = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+
+    if (char === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
       }
+    } else if (char === ',' && !inQuotes) {
       result.push(cur.trim());
-      return result;
+      cur = '';
+    } else {
+      cur += char;
+    }
+  }
+
+  result.push(cur.trim());
+  return result;
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const headers = splitCSVLine(lines[0]).map(h => h.toLowerCase());
+  const rows = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+
+    const cells = splitCSVLine(lines[i]);
+    const row = {};
+
+    headers.forEach((h, idx) => {
+      row[h] = cells[idx] || '';
+    });
+
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+// ---- Date formatting ----
+
+function formatDateTime(d) {
+  const datePart = d.toLocaleDateString([], {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  const timePart = d.toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  });
+
+  return `${datePart} · ${timePart}`;
+}
+
+// ---- Render games ----
+
+function render(games) {
+  container.innerHTML = '';
+
+  if (!games.length) {
+    container.innerHTML =
+      '<div id="no-games">No Upcoming Livestreams Scheduled</div>';
+    return;
+  }
+
+  games.forEach((game, idx) => {
+
+    const card = document.createElement('div');
+    card.className = 'game-card' + (idx === 0 ? ' next' : '');
+
+    const tag = document.createElement('div');
+    tag.className = 'game-tag';
+    tag.textContent = idx === 0 ? 'Next Up' : 'Upcoming';
+    card.appendChild(tag);
+
+    const title = document.createElement('div');
+    title.className = 'game-title';
+    title.textContent = game.title;
+    card.appendChild(title);
+
+    const dt = document.createElement('div');
+    dt.className = 'game-datetime';
+    dt.textContent = formatDateTime(game.start);
+    card.appendChild(dt);
+
+    container.appendChild(card);
+  });
+}
+
+// ---- Load schedule ----
+
+async function loadSchedule() {
+  try {
+
+    const res = await fetch(
+      `${CSV_URL}?t=${Date.now()}`,
+      { cache: 'no-store' }
+    );
+
+    if (!res.ok) {
+      throw new Error(`CSV fetch failed: ${res.status}`);
     }
 
-    function parseCSV(text) {
-      const lines = text.trim().split(/\r?\n/);
-      const headers = splitCSVLine(lines[0]).map(h => h.toLowerCase());
-      const rows = [];
-      for (let i = 1; i < lines.length; i++) {
-        if (!lines[i].trim()) continue;
-        const cells = splitCSVLine(lines[i]);
-        const row = {};
-        headers.forEach((h, idx) => { row[h] = cells[idx] || ''; });
-        rows.push(row);
-      }
-      return rows;
-    }
+    const text = await res.text();
+    const rows = parseCSV(text);
 
-    function formatDateTime(d) {
-      const datePart = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-      const timePart = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true });
-      return `${datePart} · ${timePart}`;
-    }
+    const now = new Date();
 
-    function render(games) {
-      container.innerHTML = '';
+    const games = rows
+      .filter(r => r.title && r.start)
+      .map(r => ({
+        title: r.title.trim(),
+        start: new Date(r.start.trim())
+      }))
+      .filter(g =>
+        !isNaN(g.start.getTime()) && g.start > now
+      )
+      .sort((a, b) => a.start - b.start)
+      .slice(0, NUM_GAMES_TO_SHOW);
 
-      if (!games.length) {
-        container.innerHTML = '<div id="no-games">No Upcoming Livestreams Scheduled</div>';
-        return;
-      }
+    render(games);
 
-      games.forEach((game, idx) => {
-        const card = document.createElement('div');
-        card.className = 'game-card' + (idx === 0 ? ' next' : '');
+  } catch (err) {
+    console.error('Failed to load schedule.csv', err);
+  }
+}
 
-        const tag = document.createElement('div');
-        tag.className = 'game-tag';
-        tag.textContent = idx === 0 ? 'Next Up' : `Upcoming`;
-        card.appendChild(tag);
+loadSchedule();
+setInterval(loadSchedule, SCHEDULE_REFRESH_MS);
 
-        const title = document.createElement('div');
-        title.className = 'game-title';
-        title.textContent = game.title;
-        card.appendChild(title);
+</script>
 
-        const dt = document.createElement('div');
-        dt.className = 'game-datetime';
-        dt.textContent = formatDateTime(game.start);
-        card.appendChild(dt);
-
-        container.appendChild(card);
-      });
-    }
-
-    async function loadSchedule() {
-      try {
-        const res = await fetch(`${CSV_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`CSV fetch failed: ${res.status}`);
-        const text = await res.text();
-        const rows = parseCSV(text);
-
-        const now = new Date();
-        const games = rows
-          .filter(r => r.title && r.start)
-          .map(r => ({ title: r.title.trim(), start: new Date(r.start.trim()) }))
-          .filter(g => !isNaN(g.start.getTime()) && g.start > now)
-          .sort((a, b) => a.start - b.start)
-          .slice(0, NUM_GAMES_TO_SHOW);
-
-        render(games);
-      } catch (err) {
-        console.error('Failed to load schedule.csv', err);
-      }
-    }
-
-    loadSchedule();
-    setInterval(loadSchedule, SCHEDULE_REFRESH_MS);
-  </script>
 </body>
 </html>
